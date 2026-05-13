@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Métodos y Enfoques de Investigación Social Educativa - Doctorado</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f59e0b;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --bg-light: #f3f4f6;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100vh;
+            width: 280px;
+            background: linear-gradient(180deg, var(--primary-color) 0%, #0f172a 100%);
+            color: white;
+            overflow-y: auto;
+            z-index: 1000;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            padding: 2rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .sidebar-header h5 {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.8;
+        }
+
+        .sidebar-header h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-top: 0.5rem;
+        }
+
+        .nav-menu {
+            padding: 1rem 0;
+        }
+
+        .nav-item {
+            margin: 0.25rem 1rem;
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.85);
+            padding: 0.875rem 1rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background-color: rgba(255,255,255,0.15);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .nav-link i {
+            margin-right: 0.75rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .main-content {
+            margin-left: 280px;
+            padding: 2rem;
+        }
+
+        .content-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .section-title {
+            color: var(--primary-color);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 3px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 1rem;
+            color: var(--accent-color);
+        }
+
+        .subsection {
+            margin: 2rem 0;
+        }
+
+        .subsection-title {
+            color: var(--secondary-color);
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .subsection-title i {
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border-left: 4px solid var(--secondary-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+        }
+
+        .quote-box {
+            background: #fef3c7;
+            border-left: 4px solid var(--accent-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            font-style: italic;
+            position: relative;
+        }
+
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: var(--accent-color);
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+        }
+
+        .table-custom {
+            width: 100%;
+            margin: 1.5rem 0;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table-custom th {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .table-custom th:first-child {
+            border-top-left-radius: 8px;
+        }
+
+        .table-custom th:last-child {
+            border-top-right-radius: 8px;
+        }
+
+        .table-custom td {
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            background-color: white;
+        }
+
+        .table-custom tr:hover td {
+            background-color: #f9fafb;
+        }
+
+        .badge-custom {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin: 0.25rem;
+        }
+
+        .credits-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #0f172a 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .credits-section h4 {
+            margin-bottom: 1rem;
+        }
+
+        .credits-section p {
+            margin: 0.5rem 0;
+            opacity: 0.9;
+        }
+
+        ul.custom-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul.custom-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        ul.custom-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .mobile-toggle {
+                display: block !important;
+            }
+        }
+
+        .mobile-toggle {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 1001;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem;
+            border-radius: 8px;
+        }
+
+        .class-badge {
+            background: rgba(255,255,255,0.2);
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-left: auto;
+        }
+    </style>
+</head>
+<body>
+    <button class="mobile-toggle" onclick="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h5>Doctorado en Ciencias de la Educación</h5>
+            <h3>Métodos y Enfoques de Investigación</h3>
+            <small class="text-muted">UNESR - Núcleo Los Teques</small>
+        </div>
+        
+        <ul class="nav-menu">
+            <li class="nav-item">
+                <a href="#introduccion" class="nav-link active" onclick="setActive(this)">
+                    <i class="fas fa-home"></i>
+                    Introducción
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase1" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 1
+                    <span class="class-badge">12 Feb</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase2" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 2
+                    <span class="class-badge">19 Feb</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase3" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 3
+                    <span class="class-badge">05 Mar</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase4" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 4
+                    <span class="class-badge">19 Mar</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase5" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 5
+                    <span class="class-badge">09 Abr</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase6" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 6
+                    <span class="class-badge">23 Abr</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#clase7" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-calendar-day"></i>
+                    Clase 7
+                    <span class="class-badge">07 May</span>
+                </a>
+            </li>
+            <li class="nav-item">
+                <a href="#conclusiones" class="nav-link" onclick="setActive(this)">
+                    <i class="fas fa-flag-checkered"></i>
+                    Conclusiones
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <!-- INICIO SECCIÓN TÍTULO INSTITUCIONAL -->
+		<div class="content-section text-center mb-4" id="titulo-institucional">
+			<h1 class="display-6 fw-bold" style="color: var(--primary-color); letter-spacing: 0.5px;">
+				<i class="fas fa-university me-2"></i>Universidad Nacional Experimental Simón Rodríguez
+			</h1>
+			<h2 class="h4 fw-semibold" style="color: var(--secondary-color); margin-bottom: 1rem;">
+				Doctorado en Ciencias de la Educación
+			</h2>
+			<hr style="width: 70px; margin: 0 auto 1.5rem; border: 3px solid var(--accent-color); border-radius: 2px;">
+			
+			<div class="row justify-content-center align-items-center mb-3">
+				<div class="col-auto">
+					<span class="badge bg-light text-dark border p-2 fw-normal">
+						<i class="fas fa-calendar-alt me-2 text-primary"></i>Período: Febrero-Junio 2026
+					</span>
+				</div>
+				<div class="col-auto">
+					<span class="badge bg-light text-dark border p-2 fw-normal">
+						<i class="fas fa-chalkboard-teacher me-2 text-success"></i>Facilitadora: Dra. Edith Mariño
+					</span>
+				</div>
+			</div>
+			
+			<div class="mt-2 p-3" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); border-radius: 8px; display: inline-block; border-left: 4px solid var(--primary-color);">
+				<p class="mb-0 fw-bold" style="color: var(--text-dark);">
+					<i class="fas fa-file-signature me-2"></i>Compilación: Mercedes Flores y Ricardo Ramos
+				</p>
+			</div>
+		</div>
+		<!-- FIN SECCIÓN TÍTULO INSTITUCIONAL -->
+		
+		<div class="content-section" id="introduccion">
+            <h2 class="section-title">
+                <i class="fas fa-book-open"></i>
+                Introducción
+            </h2>
+            
+            <p class="lead">
+                La unidad curricular <strong>"Métodos y Enfoques de Investigación Social Educativa"</strong> constituye un espacio formativo esencial para la construcción del camino metodológico doctoral en el Doctorado en Ciencias de la Educación de la Universidad Nacional Experimental Simón Rodríguez.
+            </p>
+
+            <div class="highlight-box">
+                <h5><i class="fas fa-bullseye me-2"></i>Propósito Central</h5>
+                <p class="mb-0">Proporcionar al doctorando las herramientas conceptuales, epistemológicas y procedimentales necesarias para fundamentar, diseñar y ejecutar su investigación doctoral con rigor académico, promoviendo la libertad de crear diseños metodológicos propios sustentados en un basamento referencial sólido.</p>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-layer-group"></i>Estructura del Curso</h4>
+                <p>El curso se desarrolla en sesiones quincenales a lo largo del período Febrero-Junio 2026, articulando tres unidades temáticas fundamentales:</p>
+                
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <i class="fas fa-search me-2"></i>Unidad I
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title">Métodos de Investigación</h6>
+                                <p class="card-text small">Caracterización de enfoques cualitativo y cuantitativo; fundamentos epistemológicos; paradigmas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white">
+                                <i class="fas fa-users me-2"></i>Unidad II
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title">Investigación Cualitativa</h6>
+                                <p class="card-text small">Fundamentos, perspectivas, estrategias y técnicas cualitativas</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-info">
+                            <div class="card-header bg-info text-white">
+                                <i class="fas fa-chart-bar me-2"></i>Unidad III
+                            </div>
+                            <div class="card-body">
+                                <h6 class="card-title">Investigación Cuantitativa</h6>
+                                <p class="card-text small">Fundamentos, perspectivas, estrategias y técnicas cuantitativas; métodos mixtos</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-lightbulb"></i>Principios Pedagógicos</h4>
+                <ul class="custom-list">
+                    <li><strong>Autoaprendizaje:</strong> El doctorando asume la responsabilidad activa de su formación, consultando bibliografía especializada y construyendo conocimiento de manera autónoma</li>
+                    <li><strong>Flexibilidad diseñal:</strong> Se promueve la libertad para crear diseños metodológicos propios, siempre que estén sustentados en basamento referencial sólido</li>
+                    <li><strong>Práctica progresiva:</strong> Desarrollo de un ejercicio teórico-práctico basado en cuatro casos de estudio, incorporando progresivamente fundamentos, perspectivas, estrategias y técnicas</li>
+                </ul>
+            </div>
+
+            <div class="quote-box">
+                <p class="mb-0">"Esta materia es muy rica, muy llena de aprendizajes y que les va a permitir [...] ya conociendo algo sobre el camino metodológico que ustedes van a seguir para la construcción de su tesis doctoral"</p>
+                <footer class="mt-2 text-muted"><small>Dra. Edith Mariño, Facilitadora</small></footer>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase1">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 1: 12 de Febrero de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Presentación de la Unidad Curricular y Contrato de Aprendizaje</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-info-circle"></i>Introducción y Encuadre Pedagógico</h4>
+                <p>La facilitadora Dra. Edith Mariño da la bienvenida al grupo, expresando su satisfacción por compartir nuevamente una unidad curricular con los doctorandos. Se enfatiza que esta materia es fundamental para clarificar el panorama metodológico que seguirán en la construcción de su tesis doctoral.</p>
+                
+                <div class="highlight-box">
+                    <p class="mb-0"><i class="fas fa-exclamation-circle me-2"></i><strong>Nota importante:</strong> El curso se desarrolla cada 15 días para dejar espacio a otras unidades curriculares de Fase 3 del doctorado.</p>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks"></i>Contenido Programático</h4>
+                <p>Se presenta el Contrato de Aprendizaje que establece el cronograma y contenidos de las tres unidades temáticas. La facilitadora explica que se hará un recorrido completo que incluye:</p>
+                <ul class="custom-list">
+                    <li>Fundamentación de ambos enfoques (cualitativo y cuantitativo)</li>
+                    <li>Perspectivas teóricas</li>
+                    <li>Estrategias metodológicas</li>
+                    <li>Técnicas de recolección de información</li>
+                    <li>Técnicas de abordaje de la información</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-question-circle"></i>Tres Preguntas Epistemológicas Fundamentales</h4>
+                <p>Basándose en Guba (1990) y Sandoval (1999), se establecen tres interrogantes para caracterizar los enfoques de investigación:</p>
+                
+                <div class="row mt-3">
+                    <div class="col-md-12 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6><i class="fas fa-1-circle me-2 text-primary"></i>Primera Pregunta</h6>
+                                <p class="mb-0">¿Cómo se concibe la naturaleza tanto del conocimiento como de la realidad que se estudia?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6><i class="fas fa-2-circle me-2 text-primary"></i>Segunda Pregunta</h6>
+                                <p class="mb-0">¿Cómo se concibe la naturaleza de las relaciones entre el investigador y el conocimiento que genera?</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-12">
+                        <div class="card bg-light">
+                            <div class="card-body">
+                                <h6><i class="fas fa-3-circle me-2 text-primary"></i>Tercera Pregunta</h6>
+                                <p class="mb-0">¿Cómo construye o desarrolla conocimiento el investigador en cada enfoque?</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-chalkboard-teacher"></i>Metodología de Trabajo</h4>
+                <p>La facilitadora enfatiza que el doctorado se hace bajo la mirada del autoaprendizaje. Aunque se proporciona bibliografía, los estudiantes deben investigar y leer de manera autónoma. Se anuncia que se trabajará con un ejercicio práctico donde construirán casos de corte cualitativo aplicando progresivamente fundamentos, perspectivas, estrategias y técnicas.</p>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase2">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 2: 19 de Febrero de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Caracterización Epistemológica de los Enfoques Cualitativo y Cuantitativo</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-balance-scale"></i>Primera Dimensión: Naturaleza del Conocimiento y la Realidad</h4>
+                
+                <h6 class="mt-4 mb-3"><strong>Enfoque Cuantitativo:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Realidad objetiva:</strong> Absolutamente medible, que descubre patrones, generaliza y prueba objetivamente</li>
+                    <li><strong>Corriente positivista:</strong> La realidad es objetivizable, relacionada con leyes universales</li>
+                    <li><strong>Según Sandoval (1999):</strong> Las cosas que estudia este enfoque son independientes del pensamiento</li>
+                    <li><strong>Realismo ontológico:</strong> La realidad es independiente del observador, puede ser medida, es objetiva y replicable</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><strong>Enfoque Cualitativo:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Realidades múltiples:</strong> Se construyen cuando el investigador está inmerso en el asunto</li>
+                    <li><strong>Conocimiento emergente:</strong> Surge a medida que aparece la interpretación, la contextualidad y los significados</li>
+                    <li><strong>Realidad subjetiva:</strong> Altamente influenciada por el pensamiento, la apreciación y la perspectiva del investigador</li>
+                    <li><strong>Realidad epistémica:</strong> Existe bajo el mundo del pensamiento, vinculada con los sujetos estudiados</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-handshake"></i>Segunda Dimensión: Relación Investigador-Conocimiento</h4>
+                
+                <h6 class="mt-4 mb-3"><strong>Enfoque Cualitativo:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>El investigador es constructor:</strong> Se convierte en constructor de lo que investiga</li>
+                    <li><strong>Conexión estrecha:</strong> La relación con el sujeto investigado es muy cercana</li>
+                    <li><strong>Construcción dialógica:</strong> Es una creación compartida donde los valores median</li>
+                    <li><strong>Intersubjetividad:</strong> Elemento fundamental; el investigador se sumerge en la realidad</li>
+                    <li><strong>Reflexividad:</strong> Debe tomar en cuenta su pensamiento y la interacción con otros pensamientos</li>
+                    <li><strong>Enfoque constructivista y hermenéutico:</strong> El conocimiento es construido socialmente</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><strong>Enfoque Cuantitativo:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Distancia y neutralidad:</strong> El investigador debe mantenerse alejado del investigado</li>
+                    <li><strong>Dualismo sujeto-objeto:</strong> Separación clara y precisa para eliminar sesgos</li>
+                    <li><strong>Paradigma positivista:</strong> Distancia amplia entre investigador e investigado</li>
+                    <li><strong>Conocimiento verificable:</strong> Objetivo, medible, obtenible mediante observación y experimentación</li>
+                    <li><strong>Conocimiento acumulativo:</strong> Permite construir generalidades replicables</li>
+                    <li><strong>Validez interna:</strong> Basada en la precisión y fiabilidad de las mediciones</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-cogs"></i>Tercera Dimensión: Construcción del Conocimiento</h4>
+                
+                <h6 class="mt-4 mb-3"><strong>Enfoque Cualitativo:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Construcción paralela:</strong> Se hace a la par con la realidad y los sujetos</li>
+                    <li><strong>Lógica inductiva:</strong> La interpretación está inmersa en la construcción</li>
+                    <li><strong>Hermenéutica:</strong> Comprensión profunda y extracción de categorías</li>
+                    <li><strong>Triangulación:</strong> Proceso para interpretar lo buscado en la subjetividad</li>
+                    <li><strong>Conocimiento profundo:</strong> No generalizable universalmente, contextualizado</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><strong>Enfoque Cuantitativo:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Conocimiento verificable:</strong> Puede ser evaluado y comprobado</li>
+                    <li><strong>Generalizable y replicable:</strong> Aplicable a otros contextos</li>
+                    <li><strong>Método hipotético-deductivo:</strong> Formulación de hipótesis predictivas</li>
+                    <li><strong>Prueba empírica:</strong> Las hipótesis se someten a pruebas</li>
+                    <li><strong>Lógica deductiva:</strong> Patrón predecible, estructurado y metódico</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-object-group"></i>Enfoques Mixtos</h4>
+                <p>Se destaca la importancia actual de los enfoques mixtos donde están inmersas:</p>
+                <div class="row mt-3">
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-primary text-white rounded">
+                            <i class="fas fa-link fa-2x mb-2"></i>
+                            <h6>Integración</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-success text-white rounded">
+                            <i class="fas fa-puzzle-piece fa-2x mb-2"></i>
+                            <h6>Complementariedad</h6>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="text-center p-3 bg-info text-white rounded">
+                            <i class="fas fa-random fa-2x mb-2"></i>
+                            <h6>Secuencia Flexible</h6>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quote-box mt-4">
+                    <p class="mb-0">"El que quiere ser doctor, lo recomendable es que use la hibridación de enfoques. Por la complejidad de lo que usted está estudiando, es el más recomendable"</p>
+                    <footer class="mt-2 text-muted"><small>Dra. Edith Mariño</small></footer>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase3">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 3: 5 de Marzo de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Fundamentos y Perspectivas de la Investigación Cualitativa</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-book"></i>Fundamentos Teóricos del Enfoque Cualitativo</h4>
+                <p>Según Sandoval (2011), existen dos grandes fundamentos teóricos del enfoque cualitativo:</p>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-exchange-alt me-2"></i>Interaccionismo Simbólico</h6>
+                <ul class="custom-list">
+                    <li><strong>Exponentes principales:</strong> George Herbert Mead (1934) y Herbert Blumer (1969)</li>
+                    <li><strong>Postulado central:</strong> La realidad social se construye a través de la intersubjetividad y la interacción humana donde median los símbolos</li>
+                    <li><strong>Principio 1:</strong> No reaccionamos simplemente a estímulos, siempre buscamos significados a lo que nos rodea</li>
+                    <li><strong>Principio 2:</strong> Los significados surgen de la interacción social y se modifican mediante procesos intersubjetivos e interpretativos</li>
+                    <li><strong>Principio 3:</strong> Los individuos no son receptores pasivos, actúan activamente interpretando y negociando significados</li>
+                    <li><strong>Métodos recomendados:</strong> Observación participante, entrevistas en profundidad, análisis de documentos</li>
+                    <li><strong>Atención especial:</strong> Lenguaje, gestos y otros símbolos utilizados por los participantes</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-eye me-2"></i>Fenomenología</h6>
+                <ul class="custom-list">
+                    <li><strong>Exponentes:</strong> Edmund Husserl (1931) y Alfred Schütz (1967)</li>
+                    <li><strong>Centro de estudio:</strong> Descripción y comprensión de las experiencias vividas</li>
+                    <li><strong>Objetivo:</strong> Capturar la esencia del fenómeno tal como se vive en la realidad, desde la perspectiva de quien lo experimenta</li>
+                    <li><strong>Sin imposiciones:</strong> No hay interpretaciones previas impuestas</li>
+                    <li><strong>Implicación metodológica:</strong> Escudriñar la experiencia subjetiva de los participantes</li>
+                    <li><strong>Búsqueda:</strong> Comprender cómo perciben, sienten y dan sentido a sus experiencias vividas</li>
+                    <li><strong>Métodos:</strong> Entrevistas en profundidad, diarios, observación continua</li>
+                </ul>
+
+                <div class="highlight-box mt-4">
+                    <h6><i class="fas fa-lightbulb me-2"></i>Complementariedad</h6>
+                    <p class="mb-0">El interaccionismo simbólico explica <strong>cómo se construyen los significados</strong> a través de la interacción social. La fenomenología ofrece un método para <strong>escudriñar la experiencia subjetiva</strong> de los individuos y cómo dan sentido a sus vidas.</p>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-sitemap"></i>Perspectivas Cualitativas</h4>
+                <p>Se clasifican en dos grandes vertientes: interpretativas y explicativas</p>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-search me-2 text-primary"></i>Perspectivas Interpretativas</h6>
+                <p>Centradas en comprender significados que los participantes atribuyen a sus experiencias</p>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-primary text-white">
+                        <strong>Hermenéutica</strong>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li><strong>Exponentes:</strong> Hans-Georg Gadamer, Paul Ricoeur, Charles Taylor</li>
+                            <li><strong>Núcleo:</strong> Interpretación de textos, símbolos y expresiones culturales</li>
+                            <li><strong>Círculo hermenéutico:</strong> Proceso donde el intérprete se mueve entre partes y el todo</li>
+                            <li><strong>Contexto:</strong> La interpretación está influenciada por el contexto histórico-cultural</li>
+                            <li><strong>Subjetividad:</strong> Reconoce la influencia del intérprete</li>
+                            <li><strong>Aplicaciones:</strong> Análisis de discurso, análisis narrativo, interpretación de obras de arte, análisis de mitos</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-success text-white">
+                        <strong>Etnografía</strong>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li><strong>Exponente principal:</strong> Clifford Geertz</li>
+                            <li><strong>Descripción profunda:</strong> De un grupo social, cultura o comunidad</li>
+                            <li><strong>Interpretación de significados:</strong> Desde las propias prácticas de los actores sociales</li>
+                            <li><strong>Presencia en el campo:</strong> Obligatoriamente el investigador debe estar inmerso</li>
+                            <li><strong>Émic y Étic:</strong> Perspectiva interna del estudiado e interpretación del investigador</li>
+                            <li><strong>Visión holística:</strong> Considera interacciones, creencias, valores, prácticas y vidas cotidianas</li>
+                            <li><strong>Métodos:</strong> Entrevistas en profundidad, grabaciones, diarios de campo, análisis de escenarios culturales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-info text-white">
+                        <strong>Etnometodología</strong>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li><strong>Exponente:</strong> Harold Garfinkel</li>
+                            <li><strong>Centro de estudio:</strong> Cómo las personas crean, mantienen y modifican el orden social en interacciones cotidianas</li>
+                            <li><strong>No normas sociales:</strong> Sino cómo las personas revelan y construyen normas</li>
+                            <li><strong>Prácticas cotidianas:</strong> Métodos y procedimientos que usan para dar sentido a actividades diarias</li>
+                            <li><strong>Diferencia con etnografía:</strong> Mientras la etnografía se centra en cultura, la etnometodología se centra en prácticas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-chart-line me-2 text-warning"></i>Perspectivas Explicativas</h6>
+                <p>Buscan comprensión profunda de <strong>cómo y por qué</strong> ocurren ciertos fenómenos, más allá de la mera descripción</p>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-warning text-dark">
+                        <strong>Teoría Fundamentada (Grounded Theory)</strong>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li><strong>Exponentes:</strong> Glaser & Strauss</li>
+                            <li><strong>Objetivo:</strong> Desarrollar teorizaciones a partir de datos empíricos</li>
+                            <li><strong>Sin teoría previa:</strong> No parte de teorías preexistentes</li>
+                            <li><strong>Codificación:</strong> Abierta, axial y selectiva</li>
+                            <li><strong>Categorías emergentes:</strong> Patrones que emergen de los propios datos</li>
+                            <li><strong>Interacción constante:</strong> Entre recolección de información e interpretación</li>
+                            <li><strong>Aproximaciones teóricas:</strong> Construidas desde los hallazgos del campo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-header bg-danger text-white">
+                        <strong>Investigación-Acción</strong>
+                    </div>
+                    <div class="card-body">
+                        <ul class="mb-0">
+                            <li><strong>Exponente:</strong> Kemmis & McTaggart</li>
+                            <li><strong>Ciclo:</strong> Reflexión → Acción → Reflexión (proceso cíclico)</li>
+                            <li><strong>Resolución de problemas:</strong> Prácticos y reales del entorno</li>
+                            <li><strong>Participación activa:</strong> Los participantes deben estar muy involucrados</li>
+                            <li><strong>Trabajo conjunto:</strong> Investigador y participantes colaboran</li>
+                            <li><strong>Reflexión crítica:</strong> Sobre evidencias de resultados</li>
+                            <li><strong>Transformación social:</strong> Busca generar cambios, mejorar calidad de vida</li>
+                            <li><strong>No es proyecto comunitario:</strong> Requiere implementación y evaluación de cambios</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks"></i>Ejercicio Práctico</h4>
+                <p>Se asigna la construcción de <strong>cuatro casos</strong> que deben incluir:</p>
+                <ul class="custom-list">
+                    <li>Descripción del caso (2-3 párrafos) con contexto y realidad planteada</li>
+                    <li>Fundamento teórico seleccionado (interaccionismo simbólico o fenomenología) con justificación y autores</li>
+                    <li>Perspectiva metodológica encajada con el caso, sustentada con autores</li>
+                </ul>
+                <div class="alert alert-info mt-3">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Valoración:</strong> Cada caso vale 5 puntos. Posteriormente se añadirán estrategias y técnicas en clases siguientes.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase4">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 4: 19 de Marzo de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Estrategias Metodológicas Cualitativas</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-map-marked-alt me-2"></i>Estudio de Caso</h4>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title text-primary"><i class="fas fa-book-open me-2"></i>Definición (Stake, 2013)</h6>
+                        <p class="card-text">Indagación empírica que profundiza un fenómeno acotado y contextualizado en el mundo real, una particularidad donde los límites entre el fenómeno y su contexto son evidentes.</p>
+                    </div>
+                </div>
+
+                <h6 class="mb-3"><strong>Características:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Diseño flexible:</strong> Permite utilizar múltiples herramientas para capturar y analizar información</li>
+                    <li><strong>Interacción contextualizada:</strong> Entre investigador y objeto de estudio</li>
+                    <li><strong>Contextualización:</strong> El caso es particular de una realidad específica</li>
+                    <li><strong>Naturaleza empírica:</strong> Información muy rica y profunda</li>
+                    <li><strong>Visión holística:</strong> Comprensión global e interpretativa de la realidad estudiada</li>
+                </ul>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card bg-success text-white h-100">
+                            <div class="card-header">
+                                <i class="fas fa-thumbs-up me-2"></i>Ventajas
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Profundidad interpretativa</li>
+                                    <li>Contextualización cerrada</li>
+                                    <li>Generación de aproximaciones teóricas ricas</li>
+                                    <li>Visión global del fenómeno</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-warning text-dark h-100">
+                            <div class="card-header">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Limitaciones
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Baja generalización estadística</li>
+                                    <li>Requiere minimizar sesgos en recolección</li>
+                                    <li>Cuidado con la profundidad de información</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-file-alt me-2"></i>Análisis de Texto/Contenido</h4>
+                
+                <h6 class="mb-3"><strong>Características:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Enfoque interdisciplinario:</strong> Permite interpretar documentos escritos y producciones discursivas</li>
+                    <li><strong>Más allá de la literalidad:</strong> No es parafrasear, es visualizar cada palabra en su contexto histórico, cultural y simbólico</li>
+                    <li><strong>Plano distinto:</strong> Según Gau y Gutiérrez, es la relación con la cual el texto define y revela sentido</li>
+                    <li><strong>Interacción intersubjetiva:</strong> Entre el texto y el investigador</li>
+                    <li><strong>Combinación:</strong> Se puede combinar con otras estrategias (entrevistas en profundidad, análisis conversacional)</li>
+                </ul>
+
+                <div class="quote-box mt-4">
+                    <p class="mb-0">"Paul Ricoeur (1974) propuso que la lectura de las realidades sociales, las acciones humanas y la cultura, a la manera de textos sobre los cuales es posible aplicar un trabajo de tipo hermenéutico"</p>
+                    <footer class="mt-2 text-muted"><small>Fundamento del Análisis de Texto</small></footer>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-comments me-2"></i>Análisis Conversacional</h4>
+                
+                <h6 class="mb-3"><strong>Características:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Objeto de estudio:</strong> El habla como forma de acción e interacción social</li>
+                    <li><strong>Más allá de las palabras:</strong> Interpretar las actualidades de lo que se quiere decir</li>
+                    <li><strong>Atención detallada:</strong> Pausas, entonaciones, gestualidad</li>
+                    <li><strong>Grabaciones reales:</strong> En tiempo real (audio/video), sin simulaciones</li>
+                    <li><strong>Categorías emergentes:</strong> Descubrir patrones a partir de turnos de palabra, preguntas y respuestas</li>
+                    <li><strong>Lenguaje natural:</strong> En su contexto real, no gramáticas exactas</li>
+                </ul>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card bg-info text-white h-100">
+                            <div class="card-header">
+                                <i class="fas fa-check me-2"></i>Ventajas
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Comprensión profunda de motivaciones y emociones</li>
+                                    <li>Captura riqueza contextual en tiempo real</li>
+                                    <li>Visión auténtica y directa</li>
+                                    <li>Flexible y adaptable a diversos entornos</li>
+                                    <li>Aplicaciones tecnológicas facilitan transcripción</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-secondary text-white h-100">
+                            <div class="card-header">
+                                <i class="fas fa-exclamation-circle me-2"></i>Limitaciones
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Riesgo de subjetividad interpretativa</li>
+                                    <li>Requiere habilidad para enfrentar al informante asertivamente</li>
+                                    <li>Búsqueda de informantes clave ("el locuente")</li>
+                                    <li>Habilidad para hacer preguntas derivadas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-user-circle me-2"></i>Historia de Vida</h4>
+                
+                <h6 class="mb-3"><strong>Características:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Relato narrativo:</strong> De la trayectoria de un sujeto</li>
+                    <li><strong>No es apología al yo:</strong> Búsqueda intencional de significados, subjetividades y visiones del mundo</li>
+                    <li><strong>Propósito definido:</strong> Partir de lo que se quiere buscar en la persona</li>
+                    <li><strong>Subjetividad:</strong> Captar significaciones, visión del mundo del sujeto</li>
+                    <li><strong>Entorno social:</strong> Trabajar con el contexto donde se desarrolla</li>
+                    <li><strong>Rapport:</strong> Establecer clima de confianza profundo</li>
+                    <li><strong>Co-construcción:</strong> Del relato entre investigador e informante</li>
+                    <li><strong>Múltiples encuentros:</strong> Requiere varias sesiones</li>
+                    <li><strong>Triangulación:</strong> Con fuentes escritas (cartas, fotos, documentos)</li>
+                </ul>
+
+                <div class="row mt-4">
+                    <div class="col-md-6">
+                        <div class="card bg-primary text-white h-100">
+                            <div class="card-header">
+                                <i class="fas fa-star me-2"></i>Ventajas
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Estudio muy profundo del sujeto</li>
+                                    <li>Documentación en tiempo real</li>
+                                    <li>Captura lenguaje verbal y no verbal</li>
+                                    <li>Articulación con otras estrategias</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-danger text-white h-100">
+                            <div class="card-header">
+                                <i class="fas fa-exclamation-triangle me-2"></i>Limitaciones
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Requiere establecer conexión profunda</li>
+                                    <li>Demanda temporal significativa</li>
+                                    <li>Riesgo de sesgo subjetivo del investigador</li>
+                                    <li>Dificultad para interpretar desde la mirada del otro</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks me-2"></i>Continuación del Ejercicio</h4>
+                <p>A los cuatro casos ya redactados, deben incorporar ahora:</p>
+                <div class="alert alert-info">
+                    <i class="fas fa-plus-circle me-2"></i>
+                    <strong>Estrategia metodológica elegida</strong>, justificando su pertinencia con referentes teóricos y manteniendo coherencia interna entre fundamento, perspectiva y estrategia seleccionados.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase5">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 5: 9 de Abril de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Técnicas de Recolección de Información Cualitativa</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-microphone-alt me-2"></i>Entrevistas No Estructuradas</h4>
+                <p>Son conversaciones flexibles, sin formato rígido, que permiten al entrevistado expresarse libremente. El investigador debe tener preguntas clave a priori, pero las categorías deben emerger de las respuestas.</p>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-comments me-2 text-primary"></i>Entrevistas Informales</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Característica</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Naturaleza</strong></td>
+                                <td>Conversaciones naturales, no planificadas, que surgen en entornos cotidianos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Flexibilidad</strong></td>
+                                <td>Adaptables al contexto; fomentan confianza y espontaneidad</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Riqueza informativa</strong></td>
+                                <td>Capturan detalles, matices y significados que podrían perderse en formatos estructurados</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Registro</strong></td>
+                                <td>Generalmente se graba la conversación para posterior transcripción y análisis</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Intersubjetividad</strong></td>
+                                <td>Relación más cercana, ambiente de confianza, sin rigidez</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Uso recomendado</strong></td>
+                                <td>Cuando se buscan opiniones, percepciones o experiencias espontáneas en contextos naturales (comunidades locales, eventos informales, causas casuales)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-search-depth me-2 text-success"></i>Entrevistas en Profundidad</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Característica</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Estructura</strong></td>
+                                <td>Guiadas por preguntas clave, pero abiertas al ahondamiento progresivo según respuestas</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Objetivo</strong></td>
+                                <td>Obtener información detallada y profunda para comprender e interpretar una experiencia, creencia o percepción específica</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preguntas derivadas</strong></td>
+                                <td>Cada respuesta genera nuevas preguntas; llegar al fondo del fenómeno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Expresión extensa</strong></td>
+                                <td>Permite discutir pensamientos y sentimientos de manera muy extensa</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Escucha activa</strong></td>
+                                <td>Atención a gesticulación, emociones, matices verbales; interés genuino</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Registro</strong></td>
+                                <td>Grabación y transcripción para facilitar codificación, categorización e interpretación</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Uso recomendado</strong></td>
+                                <td>Estudios de caso, investigación biográfica, historias de vida; cuando se requiere comprensión profunda de experiencias humanas</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-eye me-2"></i>Observación</h4>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-user-check me-2 text-info"></i>Observación Participante</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Característica</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rol del investigador</strong></td>
+                                <td>Participación activa en el contexto social estudiado; inmersión en la cotidianidad del fenómeno</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Registro</strong></td>
+                                <td>Diario de campo estructurado o bitácora observacional (notas manuscritas o grabaciones)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Comprensión profunda</strong></td>
+                                <td>Al vivir el aspecto cultural o práctica social, enriquece la información</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Adaptabilidad</strong></td>
+                                <td>Permite adaptarse a cambios inesperados durante el proceso</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Reflexividad constante</strong></td>
+                                <td>Sobre el propio rol, gestión de prejuicios y sesgos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Habilidad requerida</strong></td>
+                                <td>Interactuar relaciones sociales a través de la observación</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Uso recomendado</strong></td>
+                                <td>Estudio de culturas, dinámicas grupales, comportamientos en organizaciones, escuelas, comunidades</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-user-slash me-2 text-secondary"></i>Observación No Participante</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th style="width: 30%;">Característica</th>
+                                <th>Descripción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Rol del investigador</strong></td>
+                                <td>Observador externo que registra interacciones y comportamientos sin intervenir activamente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Neutralidad</strong></td>
+                                <td>Mayor neutralidad aparente; reducción de influencia emocional</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Menos sesgo</strong></td>
+                                <td>Al no participar, se mantiene como mero observador</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Visión general</strong></td>
+                                <td>Permite obtener una visión de interacción y comportamiento grupal</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Limitación</strong></td>
+                                <td>Puede ser difícil captar significados profundos; riesgo de visión superficial</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Recomendación</strong></td>
+                                <td>Triangular con otra técnica (ej. entrevista) para enriquecer la interpretación</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-users me-2"></i>Otras Técnicas de Recolección</h4>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-users me-2 text-warning"></i>Grupo Focal</h6>
+                <ul class="custom-list">
+                    <li><strong>Definición:</strong> Discusión grupal moderada para contrastar perspectivas, generar debate y revelar patrones compartidos sobre un tema específico</li>
+                    <li><strong>Interacción grupal:</strong> Los participantes comparten puntos de vista y opiniones</li>
+                    <li><strong>Debate:</strong> Contraste de opiniones enriquece la comprensión</li>
+                    <li><strong>Moderador:</strong> Facilita la discusión, formula preguntas abiertas, estimula participación</li>
+                    <li><strong>Selección intencional:</strong> De participantes para contrastar perspectivas</li>
+                    <li><strong>Ambiente:</strong> No muy formal, permite expresión espontánea</li>
+                    <li><strong>Análisis:</strong> Identificación de patrones, categorías emergentes, contraste entre opiniones</li>
+                    <li><strong>Herramienta poderosa:</strong> Para obtener datos profundos sobre visiones, percepciones y experiencias colectivas</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-hands-helping me-2 text-success"></i>Taller Investigativo</h6>
+                <ul class="custom-list">
+                    <li><strong>Actividad colaborativa:</strong> Similar al grupo focal pero más participativa</li>
+                    <li><strong>Co-generación:</strong> Los participantes trabajan conjuntamente para generar conocimiento</li>
+                    <li><strong>Tema específico:</strong> Sobre algo que el investigador quiere explorar</li>
+                    <li><strong>Aporte activo:</strong> Los participantes construyen información</li>
+                    <li><strong>Facilitador:</strong> El investigador debe estimular participación y reflexión colectiva</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-file-archive me-2 text-info"></i>Análisis Documental</h6>
+                <ul class="custom-list">
+                    <li><strong>Recopilación e interpretación:</strong> De documentos escritos, material textual</li>
+                    <li><strong>Contextualización:</strong> Permite obtener datos en el contexto en que ocurrieron</li>
+                    <li><strong>Fuentes:</strong> Primarias o secundarias (informes, diarios, publicaciones)</li>
+                    <li><strong>Proceso sistemático:</strong> Identificación de patrones, conceptos y relaciones</li>
+                    <li><strong>Lectura profunda:</strong> Cada frase, párrafo debe leerse con profundidad</li>
+                    <li><strong>Codificación y categorización:</strong> De información relevante</li>
+                    <li><strong>Triangulación obligatoria:</strong> Con otras fuentes para validar información</li>
+                    <li><strong>Registro detallado:</strong> Proceso riguroso y sistemático</li>
+                    <li><strong>Interpretación:</strong> Comprensión del contexto y significado de la información</li>
+                    <li><strong>Técnica complementaria:</strong> Enriquece la comprensión del fenómeno</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks me-2"></i>Continuación del Ejercicio</h4>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    A los cuatro casos ya redactados (con fundamentos, perspectivas y estrategias), deben incorporar ahora las <strong>técnicas de recolección de información</strong> seleccionadas, justificando su pertinencia con referentes teóricos y manteniendo coherencia interna.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase6">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 6: 23 de Abril de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Técnicas de Abordaje y Procesamiento de la Información Cualitativa</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks me-2"></i>Proceso Sistemático de Abordaje</h4>
+                <p>Una vez recolectada la información, el investigador cualitativo debe someter los datos a un proceso sistemático de abordaje que constituye el puente metodológico entre la recolección y la interpretación hermenéutica.</p>
+
+                <div class="row mt-4">
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-primary text-white text-center h-100">
+                            <div class="card-body">
+                                <i class="fas fa-microphone-alt fa-3x mb-3"></i>
+                                <h6>1. Recolección</h6>
+                                <small>Entrevistas, observación, etc.</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-info text-white text-center h-100">
+                            <div class="card-body">
+                                <i class="fas fa-keyboard fa-3x mb-3"></i>
+                                <h6>2. Transcripción</h6>
+                                <small>Contenido verbal y no verbal</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-warning text-dark text-center h-100">
+                            <div class="card-body">
+                                <i class="fas fa-tags fa-3x mb-3"></i>
+                                <h6>3. Codificación</h6>
+                                <small>Etiquetado de fragmentos</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <div class="card bg-success text-white text-center h-100">
+                            <div class="card-body">
+                                <i class="fas fa-sitemap fa-3x mb-3"></i>
+                                <h6>4. Categorización</h6>
+                                <small>Agrupación conceptual</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-keyboard me-2"></i>Transcripción y Organización</h4>
+                
+                <h6 class="mb-3"><strong>Transcripción Fiel y Contextualizada:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Captura integral:</strong> Contenido verbal y matices no verbales (pausas, entonaciones, gestualidad, énfasis emocionales)</li>
+                    <li><strong>Tecnología:</strong> Aplicaciones como "Transcribe" para agilizar el proceso</li>
+                    <li><strong>Precisión:</strong> Preservar la naturalidad del discurso y elementos paralingüísticos</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><strong>Organización y Depuración:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Clasificación:</strong> En formatos digitales (recomendado) o físicos</li>
+                    <li><strong>Filtrado crítico:</strong> "Filtrar la paja del grano" - eliminar información redundante o irrelevante</li>
+                    <li><strong>Conservar:</strong> Únicamente fragmentos sustanciales que responden a los interrogantes de investigación</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tags me-2"></i>Codificación</h4>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title text-primary"><i class="fas fa-book me-2"></i>Conceptualización (Gibbs, 2012)</h6>
+                        <p class="card-text">Organizar datos en un orden específico y definido que permita establecer categorías analíticas. En términos prácticos, es <strong>etiquetar fragmentos textuales</strong> con códigos, frases clave o ideas que identifiquen aspectos relevantes.</p>
+                    </div>
+                </div>
+
+                <h6 class="mb-3"><strong>Procedimiento Práctico:</strong></h6>
+                <ol>
+                    <li><strong>Lectura profunda:</strong> Múltiples lecturas iniciales del material transcrito</li>
+                    <li><strong>Resaltado cromático:</strong> Usar colores para identificar visualmente aspectos significativos</li>
+                    <li><strong>Asignación de códigos:</strong> Redactar etiquetas conceptuales que sinteticen el significado</li>
+                    <li><strong>Identificación anónima:</strong> Usar claves (S1, EMS1) para proteger identidad de participantes</li>
+                </ol>
+
+                <h6 class="mt-4 mb-3"><strong>Ejemplo Aplicado:</strong></h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Pregunta</th>
+                                <th>Sujeto</th>
+                                <th>Fragmento Relevante</th>
+                                <th>Código Asignado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>¿Cómo definiría la multimodalidad en educación?</td>
+                                <td>S1</td>
+                                <td>"Hacer uso de la combinación de métodos de aprendizaje adaptados a la necesidad del grupo"</td>
+                                <td><span class="badge-custom">Diversidad metodológica</span><span class="badge-custom">Enfoque personalizado</span></td>
+                            </tr>
+                            <tr>
+                                <td>¿Cómo definiría la multimodalidad en educación?</td>
+                                <td>S2</td>
+                                <td>"Conjugar lo presencial con lo virtual para satisfacer las demandas de aprendizaje significativo"</td>
+                                <td><span class="badge-custom">Hibridación de entornos</span><span class="badge-custom">Finalidad pedagógica</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="highlight-box mt-4">
+                    <p class="mb-0"><i class="fas fa-lightbulb me-2"></i><strong>Nota metodológica:</strong> Los códigos no son inventados; emergen de los datos y deben reflejar fielmente el significado atribuido por los participantes (Saldaña, 2013).</p>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-sitemap me-2"></i>Categorización y Subcategorización</h4>
+                
+                <div class="card mb-4">
+                    <div class="card-body">
+                        <h6 class="card-title text-success"><i class="fas fa-book me-2"></i>Definición (Martínez, 2004)</h6>
+                        <p class="card-text">Clasificar, conceptualizar y definir con términos breves y precisos las unidades temáticas que sintetizan los hallazgos emergentes. Las categorías son constructos analíticos que facilitan la interpretación profunda.</p>
+                    </div>
+                </div>
+
+                <h6 class="mb-3"><strong>Proceso de Construcción:</strong></h6>
+                <ol>
+                    <li><strong>Agrupación de códigos:</strong> Reunir códigos afines bajo conceptos teóricos más amplios</li>
+                    <li><strong>Conceptualización con sustento:</strong> Definir cada categoría recurriendo a autores referenciales</li>
+                    <li><strong>Extracción de subcategorías:</strong> Desglosar categorías principales en dimensiones específicas</li>
+                </ol>
+
+                <h6 class="mt-4 mb-3"><strong>Ejemplo Aplicado:</strong></h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Código Emergente</th>
+                                <th>Categoría</th>
+                                <th>Sustento Teórico</th>
+                                <th>Subcategorías</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Diversidad metodológica + Hibridación de entornos</td>
+                                <td><strong>Estructura multimodal</strong></td>
+                                <td>Area (2007); Area & Adell (2009)</td>
+                                <td>Variedad de mediaciones, Pertinencia contextual</td>
+                            </tr>
+                            <tr>
+                                <td>Enfoque personalizado + Flexibilidad adaptativa</td>
+                                <td><strong>Flexibilidad adaptativa</strong></td>
+                                <td>Area (2007)</td>
+                                <td>Pertinencia grupal, Respuesta a necesidades</td>
+                            </tr>
+                            <tr>
+                                <td>Finalidad pedagógica + Aprendizaje significativo</td>
+                                <td><strong>Calidad del aprendizaje</strong></td>
+                                <td>Ausubel (1983); Díaz-Barriga (2003)</td>
+                                <td>Significatividad, Intencionalidad formativa</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-project-diagram me-2"></i>Triangulación e Interpretación Hermenéutica</h4>
+                
+                <div class="quote-box">
+                    <p class="mb-0">"El ejercicio de triangulación es necesario que tú crees tu concepto. Y lo vas a cruzar mentalmente con lo que tú has leído y tienes ya la concepción de los autores, porque tienes referentes. Y eso lo vas a cruzar con lo que dicen los informantes. Y lo que salga de allí es una verdadera interpretación cualitativa"</p>
+                    <footer class="mt-2 text-muted"><small>Dra. Edith Mariño</small></footer>
+                </div>
+
+                <h6 class="mt-4 mb-3"><strong>Triangulación como Proceso Hermenéutico (Denzin, 1970; Stake, 2013):</strong></h6>
+                <p>No es una simple tabla cruzada; es un <strong>ejercicio hermenéutico de comprensión profunda</strong> que integra tres vértices dialécticos:</p>
+
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-primary text-white h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-brain fa-3x mb-3"></i>
+                                <h6>1. Concepción del Investigador</h6>
+                                <small>Marco referencial, categorías a priori, posicionamiento epistemológico</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-success text-white h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-users fa-3x mb-3"></i>
+                                <h6>2. Voces de Participantes</h6>
+                                <small>Significados, experiencias y perspectivas emergentes de sujetos informantes</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card bg-info text-white h-100 text-center">
+                            <div class="card-body">
+                                <i class="fas fa-book-reader fa-3x mb-3"></i>
+                                <h6>3. Marco Conceptual</h6>
+                                <small>Autores y teorías que sustentan la interpretación académica</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="mt-4 mb-3"><strong>Interpretación Doctoral:</strong></h6>
+                <ul class="custom-list">
+                    <li><strong>Trascender la paráfrasis:</strong> No repetición acrítica de citas</li>
+                    <li><strong>Generar aproximaciones originales:</strong> A partir del cruce dialéctico de evidencias</li>
+                    <li><strong>Coherencia epistemológica:</strong> Con el enfoque metodológico seleccionado</li>
+                    <li><strong>Producción de conocimiento:</strong> Original y contextualizado</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><strong>Cierre Interpretativo:</strong></h6>
+                <p>Las conclusiones deben denominarse:</p>
+                <div class="mt-3">
+                    <span class="badge-custom bg-primary">Aproximaciones conclusivas</span>
+                    <span class="badge-custom bg-success">Cierre hermenéutico</span>
+                    <span class="badge-custom bg-info">Sistematización interpretativa</span>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-random me-2"></i>Aplicación en Diseños Mixtos</h4>
+                <p>Cuando se emplea un enfoque mixto, el proceso de abordaje cualitativo se articula con el análisis cuantitativo mediante:</p>
+
+                <ol>
+                    <li><strong>Secuenciación explicativa:</strong> Los datos cuantitativos (escalas de rendimiento, encuestas) se cruzan con categorías cualitativas emergentes</li>
+                    <li><strong>Complementariedad epistémica:</strong> Integrar hallazgos desde una perspectiva dialéctica, no yuxtaponer resultados</li>
+                    <li><strong>Validación cruzada:</strong> Triangulación entre métodos para contrastar evidencias y fortalecer credibilidad (Creswell & Creswell, 2018)</li>
+                </ol>
+
+                <div class="highlight-box mt-4">
+                    <h6><i class="fas fa-chart-line me-2"></i>Ejemplo Práctico</h6>
+                    <p class="mb-0">Si el 20% de estudiantes refleja alto rendimiento académico (dato cuantitativo) y las entrevistas revelan que se sienten ansiosos ante posibilidad de bajo rendimiento (dato cualitativo), el investigador debe cruzar ambas informaciones para generar una interpretación integrada que explique la relación entre ansiedad y desempeño.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="clase7">
+            <h2 class="section-title">
+                <i class="fas fa-calendar-day"></i>
+                Clase 7: 7 de Mayo de 2026
+            </h2>
+            <h4 class="text-muted mb-4">Fundamentos, Perspectivas y Estrategias de la Investigación Cuantitativa</h4>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-atom me-2"></i>Paradigmas del Enfoque Cuantitativo</h4>
+                <p>El enfoque cuantitativo se sustenta en tres paradigmas fundamentales (Hernández Sampieri et al., 2014):</p>
+
+                <div class="row mt-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-primary text-white text-center">
+                                <i class="fas fa-bullseye fa-2x mb-2"></i>
+                                <h5>Positivismo</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>Realidad objetiva, única, medible</li>
+                                    <li>Leyes universales</li>
+                                    <li>Verificación empírica</li>
+                                    <li>Predictibilidad</li>
+                                    <li>Generalización de resultados</li>
+                                    <li>Causa-efecto</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white text-center">
+                                <i class="fas fa-balance-scale fa-2x mb-2"></i>
+                                <h5>Postpositivismo</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>Reconoce realidad externa</li>
+                                    <li>Admite falibilidad humana</li>
+                                    <li>Sesgo subjetivo residual</li>
+                                    <li>Naturaleza probabilística</li>
+                                    <li>Postura crítica</li>
+                                    <li>Falsacionista</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card h-100 border-info">
+                            <div class="card-header bg-info text-white text-center">
+                                <i class="fas fa-flask fa-2x mb-2"></i>
+                                <h5>Empírico-Analítico</h5>
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0 small">
+                                    <li>Método científico</li>
+                                    <li>Fenómenos naturales y sociales</li>
+                                    <li>Análisis cuantitativo</li>
+                                    <li>Replicabilidad</li>
+                                    <li>Vertiente del enfoque</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-book me-2"></i>Fundamentos Teóricos</h4>
+
+                <h6 class="mb-3"><i class="fas fa-globe me-2 text-primary"></i>Realismo Ontológico</h6>
+                <ul class="custom-list">
+                    <li>El fenómeno existe independientemente de la percepción o razonamiento del investigador</li>
+                    <li>Realidad única, objetiva y susceptible de medición precisa</li>
+                    <li>Minimización del sesgo subjetivo mediante instrumentos estandarizados</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-user-slash me-2 text-success"></i>Dualismo Sujeto-Objeto</h6>
+                <ul class="custom-list">
+                    <li>Separación clara entre investigador e investigado para garantizar neutralidad</li>
+                    <li>Distancia metodológica para evitar contaminación subjetiva</li>
+                    <li>Validez interna depende de aislar variables y controlar factores de confusión</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-link me-2 text-warning"></i>Determinismo y Causalidad</h6>
+                <ul class="custom-list">
+                    <li>Identificación de relaciones causa-efecto y patrones regulares generalizables</li>
+                    <li>El mundo social sigue leyes descubribles mediante método hipotético-deductivo</li>
+                    <li>Enfoque nomotético: búsqueda de generalizaciones aplicables a poblaciones amplias</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-copy me-2 text-info"></i>Universalidad y Replicabilidad</h6>
+                <ul class="custom-list">
+                    <li>Resultados extrapolables a poblaciones más amplias</li>
+                    <li>Replicabilidad como criterio de validez</li>
+                    <li>Otros investigadores deben poder reproducir el estudio</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-eye me-2"></i>Perspectivas Teóricas (Creswell & Creswell, 2018)</h4>
+
+                <h6 class="mb-3"><i class="fas fa-virus me-2 text-danger"></i>Perspectiva Epidemiológica</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Vertiente</th>
+                                <th>Caracterización</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Clásica (positivista)</strong></td>
+                                <td>Realidad absoluta, leyes inmutables, método de ciencias naturales como único válido. Inspirada en Comte</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Contemporánea (postpositivista)</strong></td>
+                                <td>Reconoce existencia de la realidad, pero acepta conocimiento imperfecto y limitaciones humanas en la medición</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-brain me-2 text-primary"></i>Perspectiva Lógica: Racionalismo Crítico / Falsacionismo</h6>
+                <ul class="custom-list">
+                    <li><strong>Impulsada por:</strong> Karl Popper (1959)</li>
+                    <li>La ciencia cuantitativa no avanza confirmando verdades, sino intentando refutarlas</li>
+                    <li>Una hipótesis se considera válida mientras no sea falsada por evidencia empírica rigurosa</li>
+                    <li>Exige someter afirmaciones a pruebas constantes de validación</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-calculator me-2 text-success"></i>Perspectiva Metodológica</h6>
+                <ul class="custom-list">
+                    <li>Prioriza cantidad sobre cualidad para garantizar representatividad poblacional</li>
+                    <li>Establece leyes generales que expliquen fenómenos colectivos</li>
+                    <li>Permite inferencia estadística desde muestras hacia poblaciones</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-cubes me-2 text-info"></i>Perspectiva Ontológica: Realismo Crítico</h6>
+                <ul class="custom-list">
+                    <li>Mundo social estudiado como sistema de variables interconectadas</li>
+                    <li>Estructura subyacente genera eventos observables demostrables y cuantificables</li>
+                    <li>Tarea cuantitativa: aislar variables que producen cambios estructurales</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-hand-holding-heart me-2 text-warning"></i>Perspectiva Axiológica: Neutralidad Valorativa</h6>
+                <ul class="custom-list">
+                    <li>Exclusión de juicios de valor, ideologías o sesgos del investigador</li>
+                    <li>Instrumentos estandarizados, válidos y confiables</li>
+                    <li>Replicabilidad interobservador</li>
+                    <li>Resultados independientes de subjetividad del investigador</li>
+                </ul>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-cogs me-2"></i>Estrategias Metodológicas Cuantitativas</h4>
+
+                <h6 class="mb-3"><i class="fas fa-chart-pie me-2 text-primary"></i>Estrategia de Muestreo Representativo</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Muestreo</th>
+                                <th>Caracterización</th>
+                                <th>Uso Recomendado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Aleatorio simple</strong></td>
+                                <td>Cada unidad tiene misma probabilidad de selección</td>
+                                <td>Cuando se dispone de marco muestral completo y se busca máxima representatividad</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estratificado</strong></td>
+                                <td>División en estratos homogéneos; selección proporcional</td>
+                                <td>Cuando se requiere garantizar representación de subgrupos específicos (género, nivel socioeconómico)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Por racimos (clústeres)</strong></td>
+                                <td>Selección aleatoria de unidades naturales (escuelas, hospitales)</td>
+                                <td>Cuando población está geográficamente dispersa y acceso individual es costoso</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-clipboard-list me-2 text-success"></i>Estrategia de Recolección de Datos</h6>
+                <ul class="custom-list">
+                    <li><strong>Encuestas estructuradas:</strong> Instrumentos estandarizados con preguntas cerradas</li>
+                    <li><strong>Escalas tipo Likert:</strong> Transformación de actitudes/opiniones subjetivas en datos numéricos</li>
+                    <li><strong>Observación estructurada:</strong> Registro sistemático con instrumentos validados</li>
+                    <li><strong>Pruebas estandarizadas:</strong> Tests de rendimiento con propiedades psicométricas documentadas</li>
+                </ul>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-sliders-h me-2 text-warning"></i>Estrategia de Control de Variables</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Técnica</th>
+                                <th>Propósito</th>
+                                <th>Aplicación</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Aleatorización</strong></td>
+                                <td>Distribuir equitativamente sesgos potenciales</td>
+                                <td>Diseños experimentales verdaderos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Ciego / Doble ciego</strong></td>
+                                <td>Evitar que expectativas influyan en resultados</td>
+                                <td>Ensayos clínicos, estudios de intervención</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Apareamiento (matching)</strong></td>
+                                <td>Formar parejas con características similares</td>
+                                <td>Diseños cuasi-experimentales</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h6 class="mt-4 mb-3"><i class="fas fa-chart-bar me-2 text-info"></i>Estrategia de Análisis Estadístico</h6>
+                <div class="table-responsive">
+                    <table class="table-custom">
+                        <thead>
+                            <tr>
+                                <th>Tipo de Análisis</th>
+                                <th>Medidas / Pruebas</th>
+                                <th>Propósito</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Estadística descriptiva</strong></td>
+                                <td>Media, mediana, moda, desviación estándar, varianza, frecuencias</td>
+                                <td>Caracterizar muestra y describir patrones observados</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Estadística inferencial</strong></td>
+                                <td>t-Student, ANOVA, chi-cuadrado, correlaciones (Pearson, Spearman)</td>
+                                <td>Verificar significancia, establecer relaciones, generalizar hallazgos</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Modelado multivariado</strong></td>
+                                <td>Regresión lineal múltiple, análisis factorial, ecuaciones estructurales</td>
+                                <td>Comprender cómo múltiples variables afectan simultáneamente</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks me-2"></i>Ejercicio Práctico Acumulativo</h4>
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Estructura del caso cuantitativo:</strong> Descripción contextual + paradigma seleccionado + tipo de investigación + estrategia de muestreo + instrumento de recolección + técnica de análisis estadístico. Cada elección debe justificarse con referentes bibliográficos y mantener coherencia interna.
+                </div>
+            </div>
+        </div>
+
+        <div class="content-section" id="conclusiones">
+            <h2 class="section-title">
+                <i class="fas fa-flag-checkered"></i>
+                Conclusiones
+            </h2>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-graduation-cap me-2"></i>Síntesis del Recorrido Formativo</h4>
+                <p>La unidad curricular "Métodos y Enfoques de Investigación Social Educativa" ha proporcionado un recorrido integral y sistemático por los fundamentos epistemológicos, perspectivas teóricas, estrategias metodológicas y técnicas de recolección y abordaje de información tanto del enfoque cualitativo como cuantitativo.</p>
+
+                <div class="row mt-4">
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border-success">
+                            <div class="card-header bg-success text-white">
+                                <i class="fas fa-check-circle me-2"></i>Investigación Cualitativa
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Comprensión de fundamentos (interaccionismo simbólico y fenomenología)</li>
+                                    <li>Dominio de perspectivas interpretativas y explicativas</li>
+                                    <li>Aplicación de estrategias (estudio de caso, análisis de texto, análisis conversacional, historia de vida)</li>
+                                    <li>Manejo de técnicas de recolección (entrevistas, observación, grupo focal)</li>
+                                    <li>Procesamiento sistemático (codificación, categorización, triangulación)</li>
+                                    <li>Interpretación hermenéutica profunda</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-4">
+                        <div class="card h-100 border-primary">
+                            <div class="card-header bg-primary text-white">
+                                <i class="fas fa-chart-line me-2"></i>Investigación Cuantitativa
+                            </div>
+                            <div class="card-body">
+                                <ul class="mb-0">
+                                    <li>Comprensión de paradigmas (positivismo, postpositivismo)</li>
+                                    <li>Fundamentos ontológicos y epistemológicos</li>
+                                    <li>Perspectivas teóricas (epidemiológica, lógica, metodológica, ontológica, axiológica)</li>
+                                    <li>Estrategias de muestreo representativo</li>
+                                    <li>Técnicas de recolección estandarizadas</li>
+                                    <li>Análisis estadístico descriptivo e inferencial</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-lightbulb me-2"></i>Aportes Fundamentales para el Doctorando</h4>
+                
+                <div class="highlight-box">
+                    <h6><i class="fas fa-star me-2"></i>Flexibilidad Diseñal</h6>
+                    <p class="mb-0">Se ha promovido la libertad para crear diseños metodológicos propios, sustentados en basamento referencial sólido, permitiendo la hibridación de enfoques, estrategias y técnicas según la complejidad del fenómeno de estudio.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h6><i class="fas fa-brain me-2"></i>Pensamiento Volumétrico</h6>
+                    <p class="mb-0">Más allá del pensamiento plano, se ha desarrollado la capacidad de analizar en profundidad, cruzar categorías, triangular información y generar interpretaciones originales que trasciendan la paráfrasis y contribuyan al conocimiento científico.</p>
+                </div>
+
+                <div class="highlight-box">
+                    <h6><i class="fas fa-random me-2"></i>Enfoques Mixtos</h6>
+                    <p class="mb-0">Se reconoce la importancia de la integración, complementariedad y secuencia flexible de ambos enfoques como estrategia recomendada para el nivel doctoral, dada la complejidad de los fenómenos educativos y sociales.</p>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-tasks me-2"></i>Competencias Desarrolladas</h4>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center p-3">
+                            <i class="fas fa-search fa-3x text-primary mb-3"></i>
+                            <h6>Capacidad de Fundamentación</h6>
+                            <small class="text-muted">Sustentación teórica y epistemológica de decisiones metodológicas</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center p-3">
+                            <i class="fas fa-cogs fa-3x text-success mb-3"></i>
+                            <h6>Diseño Metodológico</h6>
+                            <small class="text-muted">Construcción de caminos metodológicos coherentes y pertinentes</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="text-center p-3">
+                            <i class="fas fa-chart-line fa-3x text-info mb-3"></i>
+                            <h6>Análisis e Interpretación</h6>
+                            <small class="text-muted">Procesamiento sistemático y producción de conocimiento original</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="subsection">
+                <h4 class="subsection-title"><i class="fas fa-road me-2"></i>Proyección hacia la Tesis Doctoral</h4>
+                <p>Los conocimientos, habilidades y competencias desarrolladas en esta unidad curricular constituyen la base fundamental para la construcción del camino metodológico de la tesis doctoral. El doctorando cuenta ahora con:</p>
+                
+                <ul class="custom-list mt-3">
+                    <li>Herramientas conceptuales para fundamentar su diseño de investigación</li>
+                    <li>Capacidad de seleccionar y justificar enfoques, perspectivas, estrategias y técnicas pertinentes</li>
+                    <li>Comprensión profunda de los procesos de recolección, abordaje e interpretación de información</li>
+                    <li>Posibilidad de crear diseños innovadores mediante hibridación metodológica</li>
+                    <li>Rigor académico para producir conocimiento original y contextualizado</li>
+                </ul>
+
+                <div class="quote-box mt-4">
+                    <p class="mb-0">"Los doctores creamos, los doctores vamos a ofrecer nuevas cosas al mundo, al bagaje cognitivo de nuestra universidad y afuera"</p>
+                    <footer class="mt-2 text-muted"><small>Dra. Edith Mariño</small></footer>
+                </div>
+            </div>
+
+            <div class="credits-section">
+                <h4><i class="fas fa-users me-2"></i>Documento Compilado por</h4>
+                <p class="lead mb-1"><strong>Mercedes Flores</strong></p>
+                <p class="lead mb-3"><strong>Ricardo Ramos</strong></p>
+                <hr class="my-4" style="border-color: rgba(255,255,255,0.3);">
+                <p class="mb-1"><i class="fas fa-university me-2"></i>Doctorado en Ciencias de la Educación</p>
+                <p class="mb-1"><i class="fas fa-building me-2"></i>Universidad Nacional Experimental Simón Rodríguez</p>
+                <p class="mb-0"><i class="fas fa-map-marker-alt me-2"></i>Núcleo Los Teques, Venezuela</p>
+                <p class="mt-3 mb-0"><small>Período: Febrero - Junio 2026</small></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Toggle sidebar on mobile
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('show');
+        }
+
+        // Set active navigation link
+        function setActive(element) {
+            // Remove active class from all links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            // Add active class to clicked link
+            element.classList.add('active');
+            
+            // Close sidebar on mobile after clicking
+            if (window.innerWidth < 992) {
+                document.getElementById('sidebar').classList.remove('show');
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Update active link on scroll
+        window.addEventListener('scroll', function() {
+            let current = '';
+            const sections = document.querySelectorAll('.content-section');
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Close sidebar when clicking outside on mobile
+        document.addEventListener('click', function(e) {
+            const sidebar = document.getElementById('sidebar');
+            const toggle = document.querySelector('.mobile-toggle');
+            
+            if (window.innerWidth < 992 && 
+                !sidebar.contains(e.target) && 
+                !toggle.contains(e.target) && 
+                sidebar.classList.contains('show')) {
+                sidebar.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
